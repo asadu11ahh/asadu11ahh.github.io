@@ -63,7 +63,7 @@
         if (e.isIntersecting && !reduce) { if (v.preload === "none") v.preload = "auto"; v.play().catch(function () {}); }
         else v.pause();
       });
-    }, { threshold: 0.25 });
+    }, { threshold: 0.1 });
     vids.forEach(function (v) { vo.observe(v); });
   }
 
@@ -93,6 +93,7 @@
         mv.setAttribute("alt", b.dataset.alt);
         mv.setAttribute("camera-orbit", b.dataset.orbit || "35deg 70deg auto");
         title.textContent = b.dataset.title;
+        if (b.dataset.step) stage.querySelector(".viewer__dl").href = b.dataset.step;
       });
     });
   }
