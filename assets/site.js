@@ -1,51 +1,9 @@
-/* Small and dependency-free: the nav, scroll reveals, counters, the FEA slider,
-   videos that play only while on screen, the 3D viewer tabs and a lightbox.
-   model-viewer (Google's web component) is loaded only once the 3D section is
-   close, so the page itself stays light. */
+/* Small and dependency-free: the FEA slider, a video that plays only while on
+   screen, the 3D viewer tabs and a lightbox. model-viewer (Google's web
+   component) is loaded only once the 3D section is close, so the page stays light. */
 (function () {
   "use strict";
-  document.documentElement.classList.remove("no-js");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // nav turns solid after the hero
-  var nav = document.querySelector(".nav");
-  var onScroll = function () { nav.classList.toggle("is-solid", scrollY > 40); };
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-  // reveal on scroll
-  var rv = document.querySelectorAll(".rv");
-  if ("IntersectionObserver" in window && !reduce) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-    rv.forEach(function (el) { io.observe(el); });
-    // The last items on the page can never clear the bottom margin, so reaching
-    // the end reveals whatever is still waiting.
-    addEventListener("scroll", function () {
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
-        rv.forEach(function (el) { el.classList.add("is-in"); });
-      }
-    }, { passive: true });
-  } else rv.forEach(function (el) { el.classList.add("is-in"); });
-
-  // count-up stats
-  var counters = document.querySelectorAll("[data-count]");
-  var run = function (el) {
-    var end = parseFloat(el.dataset.count), dec = (el.dataset.count.split(".")[1] || "").length;
-    if (reduce) { el.textContent = end.toFixed(dec); return; }
-    var t0 = performance.now(), dur = 1400;
-    (function tick(t) {
-      var k = Math.min(1, (t - t0) / dur), v = end * (1 - Math.pow(1 - k, 3));
-      el.textContent = v.toFixed(dec);
-      if (k < 1) requestAnimationFrame(tick);
-    })(t0);
-  };
-  if ("IntersectionObserver" in window) {
-    var co = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { run(e.target); co.unobserve(e.target); } });
-    }, { threshold: 0.6 });
-    counters.forEach(function (el) { co.observe(el); });
-  } else counters.forEach(run);
 
   // FEA before/after slider
   document.querySelectorAll(".ba").forEach(function (ba) {
@@ -93,7 +51,6 @@
         mv.setAttribute("alt", b.dataset.alt);
         mv.setAttribute("camera-orbit", b.dataset.orbit || "35deg 70deg auto");
         title.textContent = b.dataset.title;
-        if (b.dataset.step) stage.querySelector(".viewer__dl").href = b.dataset.step;
       });
     });
   }
