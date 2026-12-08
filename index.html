@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Syed Asadullah Hussaini · Mechanical design and hardware engineer</title>
-<meta name="description" content="Syed Asadullah Hussaini, mechanical design and hardware engineer in Hyderabad. Robot drivetrains, chassis and mechanisms, from CAD and FEA to machines that run: AWPER, an exoskeleton, swerve drives and six seasons of Robocon.">
+<meta name="description" content="Syed Asadullah Hussaini, mechanical design and hardware engineer in Hyderabad. Robot drivetrains, chassis and mechanisms, from CAD and FEA to machines that run: an exoskeleton, swerve drives, AWPER and Team Robocon MJCET.">
 <meta name="theme-color" content="#0c0d0f">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Syed Asadullah Hussaini · Mechanical design and hardware engineer">
@@ -26,23 +26,18 @@
 <body>
 
 <header class="nav">
-  <a class="nav__mark" href="#top">SAH<span>.</span></a>
   <ul class="nav__links">
     <li><a href="#work">Work</a></li>
     <li><a href="#cad">3D</a></li>
     <li><a href="#robocon">Robocon</a></li>
     <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
   </ul>
   <a class="btn btn--fill" href="resume/">Resume</a>
 </header>
 
 <main id="top">
 
-<section class="hero">
-  <div class="hero__media" aria-hidden="true">
-    <video src="assets/vid/hero.mp4" poster="assets/vid/hero.jpg" muted loop playsinline data-autoplay preload="auto"></video>
-  </div>
+<section class="hero hero--plain">
   <div class="wrap hero__inner">
     <span class="tag">Mechanical design · Hardware · Robotics</span>
     <h1>Syed Asadullah<span class="thin">Hussaini</span></h1>
@@ -76,91 +71,12 @@
   <div class="wrap">
     <div class="sec__head rv">
       <div><span class="tag">Selected work</span><h2>Built, loaded,<br>tested.</h2></div>
-      <p>Five projects, each taken past the render: sized, simulated, machined or printed, and run. The numbers
-        are what was measured or designed for, and they say which.</p>
+      <p>Four projects, each taken past the render: sized, simulated, machined or printed, and run.</p>
     </div>
 
-    <!-- 01 AWPER -->
-    <article class="proj" id="awper">
-      <div class="proj__top rv"><span class="proj__no">01</span><span class="proj__when">Oct 2023 – May 2024</span></div>
-      <h3 class="rv">AWPER, an autonomous weeding robot</h3>
-      <p class="proj__role rv">Autonomous Weed Processor and Eradicator Robot · chassis design, FEA, control</p>
-      <div class="proj__body">
-        <div class="proj__text rv">
-          <p>An inter-row and intra-row weeding robot that finds weeds with a camera and drives its own path.
-            Detection runs at <strong>30 FPS with 80 to 85% accuracy</strong>, and a PID loop keeps the robot on its
-            line.</p>
-          <p>The hard part was mechanical. To keep the robot simple I left out a suspension and used
-            <strong>bigger wheels</strong> to ride over uneven soil, which sends more load straight into the frame.
-            The chassis had to take a <strong>300 N dynamic load</strong> (200 to 250 N static) and deflect less than
-            <strong>0.5 mm</strong>.</p>
-          <p>The first frame failed that brief: SolidWorks put its peak stress at 193.7 MPa against a 275 MPa yield,
-            a factor of safety near 1.4. Using the stress plots, I took tubes out where they carried little and
-            placed members where the frame worked hardest. Drag the slider to compare.</p>
-          <ul class="facts">
-            <li><b>1.4 <em>→</em> 4.0</b><span>factor of safety, same yield strength</span></li>
-            <li><b>5 <em>→</em> 3.4 kg</b><span>frame mass, 32% lighter</span></li>
-            <li><b>193.7 <em>→</em> 68.7</b><span>peak stress, MPa</span></li>
-            <li><b>30 FPS</b><span>weed detection, 80 to 85% accurate</span></li>
-          </ul>
-          <div class="chips"><span>SolidWorks</span><span>FEA</span><span>Weldments</span><span>Computer vision</span><span>PID</span></div>
-        </div>
-        <div class="media rv">
-          <div class="ba" aria-label="FEA before and after: drag to compare">
-            <img src="assets/img/awper-fea-before.jpg" alt="AWPER frame FEA before the redesign: peak stress 193.7 MPa" loading="lazy">
-            <img class="ba__top" src="assets/img/awper-fea-after.jpg" alt="AWPER frame FEA after the redesign: peak stress 68.7 MPa" loading="lazy">
-            <span class="ba__bar"><span class="ba__knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span></span>
-            <span class="ba__lab ba__lab--l">Before · <b>FoS 1.4</b></span>
-            <span class="ba__lab ba__lab--r">After · <b>FoS 4.0</b></span>
-            <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
-          </div>
-          <div class="grid2">
-            <figure class="frame" style="margin:0"><img class="zoomable" src="assets/img/awper-cad.jpg" alt="AWPER CAD model: tube frame with large wheels" loading="lazy"><figcaption>CAD</figcaption></figure>
-            <figure class="frame frame--video" style="margin:0"><video src="assets/vid/awper-demo.mp4" poster="assets/vid/awper-demo.jpg" muted loop playsinline data-autoplay preload="none" aria-label="AWPER demo" style="object-fit:contain;background:#000"></video><figcaption>Demo</figcaption></figure>
-          </div>
-          <div class="grid2">
-            <figure class="frame" style="margin:0"><img class="zoomable" src="assets/img/awper-detect-chickweed.jpg" alt="AWPER detecting chickweed" loading="lazy"><figcaption>Detecting chickweed</figcaption></figure>
-            <figure class="frame" style="margin:0"><img class="zoomable" src="assets/img/awper-detect-rosette.jpg" alt="AWPER detecting a lawn rosette weed" loading="lazy"><figcaption>Detecting rosette weed</figcaption></figure>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 02 Peepul Agri -->
-    <article class="proj" id="peepul">
-      <div class="proj__top rv"><span class="proj__no">02</span><span class="proj__when">Sep 2024 – Feb 2025 · May 2026 – Jun 2026</span></div>
-      <h3 class="rv">Peepul Agri, field robot hardware</h3>
-      <p class="proj__role rv">Intern / Hardware Engineer · Hyderabad</p>
-      <div class="proj__body proj__body--flip">
-        <div class="proj__text rv">
-          <p>Hardware for an agricultural robot built to dibble, sow and weed. I sized the <strong>motors, motor
-            controllers and gearboxes for a 150 kg payload at 5 km/h</strong>, and derived the power needed across
-            different soil resistances to size actuators for speeds up to 1 m/s.</p>
-          <p>I designed a <strong>swerve-drive prototype in PTC Creo</strong> and engineered it in Aluminium 6061 at
-            6.5 kg. On that prototype I implemented an <strong>EKF fusing an IMU with RTK GPS</strong>, which cut the
-            position error from 0.5 m to 0.17 m and the heading error from 8.3° to 2.6°.</p>
-          <p>I also worked out the blade-tip kinematics and generated trajectories for an intra-row weeding
-            blade.</p>
-          <ul class="facts">
-            <li><b>150 kg</b><span>payload the drive was sized for, at 5 km/h</span></li>
-            <li><b>6.5 kg</b><span>swerve prototype, Aluminium 6061</span></li>
-            <li><b>0.5 <em>→</em> 0.17 m</b><span>position error with the EKF</span></li>
-            <li><b>8.3° <em>→</em> 2.6°</b><span>heading error with the EKF</span></li>
-          </ul>
-          <div class="chips"><span>PTC Creo</span><span>Motor and gearbox sizing</span><span>EKF</span><span>RTK GPS</span><span>IMU</span></div>
-        </div>
-        <div class="media rv">
-          <div class="grid2">
-            <figure class="frame frame--tall" style="margin:0"><video src="assets/vid/testbench.mp4" poster="assets/vid/testbench.jpg" muted loop playsinline data-autoplay preload="none" aria-label="Testbench robot driving"></video><figcaption>Testbench robot</figcaption></figure>
-            <figure class="frame" style="margin:0"><img class="zoomable" src="assets/img/peepul-testbench.jpg" alt="Peepul Agri testbench robot with RTK GPS antenna" loading="lazy" style="aspect-ratio:9/16;object-fit:cover"><figcaption>RTK GPS on the testbench</figcaption></figure>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 03 Exoskeleton -->
+    <!-- 01 Exoskeleton -->
     <article class="proj" id="exo">
-      <div class="proj__top rv"><span class="proj__no">03</span><span class="proj__when">Dec 2024 – Jun 2025</span></div>
+      <div class="proj__top rv"><span class="proj__no">01</span><span class="proj__when">Dec 2024 – Jun 2025</span></div>
       <h3 class="rv">An exoskeleton for assisted lifting</h3>
       <p class="proj__role rv">Incubated prototype (YUKTI) · design, actuation, control</p>
       <div class="proj__body">
@@ -168,7 +84,6 @@
           <p>A <strong>3 kg</strong> wearable suit that helps lift loads of up to <strong>25 kg</strong>. A
             high-torque <strong>9 N·m servo</strong> drives a winch that lifts the wearer's wrist, in a closed loop
             on a <strong>12-bit multi-turn absolute encoder</strong>.</p>
-          <p>The demo shows it assisting a lift of a 15 kg carton box.</p>
           <ul class="facts">
             <li><b>3 kg</b><span>the whole suit</span></li>
             <li><b>25 kg</b><span>loads it is built to help lift</span></li>
@@ -178,22 +93,19 @@
           <div class="chips"><span>Wearable design</span><span>Servo actuation</span><span>Closed-loop control</span><span>3D printing</span></div>
         </div>
         <div class="media rv">
-          <div class="grid2">
-            <figure class="frame frame--tall" style="margin:0"><video src="assets/vid/exo-demo.mp4" poster="assets/vid/exo-demo.jpg" muted loop playsinline data-autoplay preload="none" aria-label="Exoskeleton assisting a 15 kg lift"></video><figcaption>Assisting a 15 kg lift</figcaption></figure>
-            <figure class="frame" style="margin:0"><img class="zoomable" src="assets/img/exo-suit.jpg" alt="The built exoskeleton suit laid flat" loading="lazy" style="aspect-ratio:9/16;object-fit:cover"><figcaption>The built suit</figcaption></figure>
-          </div>
+          <figure class="frame" style="margin:0;background:#fff"><img class="zoomable" src="assets/img/exo-design-4.jpg" alt="Exoskeleton design, actuators on the back" loading="lazy"><figcaption>Actuators on the back</figcaption></figure>
           <div class="grid3">
-            <img class="zoomable frame" src="assets/img/exo-design-1.jpg" alt="Exoskeleton design, front view" loading="lazy" style="aspect-ratio:1;object-fit:cover;background:#fff">
-            <img class="zoomable frame" src="assets/img/exo-design-2.jpg" alt="Exoskeleton design, three-quarter view" loading="lazy" style="aspect-ratio:1;object-fit:cover;background:#fff">
-            <img class="zoomable frame" src="assets/img/exo-design-4.jpg" alt="Exoskeleton design, actuators on the back" loading="lazy" style="aspect-ratio:1;object-fit:cover;background:#fff">
+            <img class="zoomable frame" src="assets/img/exo-design-1.jpg" alt="Exoskeleton design, front view" loading="lazy" style="aspect-ratio:3/4;object-fit:contain;background:#fff">
+            <img class="zoomable frame" src="assets/img/exo-design-2.jpg" alt="Exoskeleton design, three-quarter view" loading="lazy" style="aspect-ratio:3/4;object-fit:contain;background:#fff">
+            <img class="zoomable frame" src="assets/img/exo-design-5.jpg" alt="Exoskeleton design, side view" loading="lazy" style="aspect-ratio:3/4;object-fit:contain;background:#fff">
           </div>
         </div>
       </div>
     </article>
 
-    <!-- 04 Swerve -->
+    <!-- 02 Swerve -->
     <article class="proj" id="swerve">
-      <div class="proj__top rv"><span class="proj__no">04</span><span class="proj__when">Aug 2021 – Aug 2022</span></div>
+      <div class="proj__top rv"><span class="proj__no">02</span><span class="proj__when">Aug 2021 – Aug 2022</span></div>
       <h3 class="rv">A swerve drive module</h3>
       <p class="proj__role rv">Drive design, motor control, homing</p>
       <div class="proj__body proj__body--flip">
@@ -217,6 +129,79 @@
         </div>
       </div>
     </article>
+
+    <!-- 03 AWPER -->
+    <article class="proj" id="awper">
+      <div class="proj__top rv"><span class="proj__no">03</span><span class="proj__when">Oct 2023 – May 2024</span></div>
+      <h3 class="rv">AWPER, an autonomous weeding robot</h3>
+      <p class="proj__role rv">Autonomous Weed Processor and Eradicator Robot · chassis design, FEA, control</p>
+      <div class="proj__body">
+        <div class="proj__text rv">
+          <p>An inter-row and intra-row weeding robot that finds weeds with a camera and drives its own path.
+            Detection runs at <strong>30 FPS with 80 to 85% accuracy</strong>, and a PID loop keeps the robot on its
+            line.</p>
+          <p>The hard part was mechanical. To keep the robot simple I left out a suspension and used
+            <strong>bigger wheels</strong> to ride over uneven soil, which sends more load straight into the frame.
+            I designed the chassis for a <strong>300 N dynamic load</strong> (200 to 250 N static) with a deflection
+            target under <strong>0.5 mm</strong>.</p>
+          <p>I ran FEA on the frame in SolidWorks, used the stress plots to see where the tubes were working
+            hardest, and reworked the tube layout around that. Drag the slider to compare the two frames.</p>
+          <ul class="facts">
+            <li><b>300 N</b><span>dynamic design load on the chassis</span></li>
+            <li><b>&lt; 0.5 mm</b><span>deflection target</span></li>
+            <li><b>30 FPS</b><span>weed detection</span></li>
+            <li><b>80–85%</b><span>detection accuracy</span></li>
+          </ul>
+          <div class="chips"><span>SolidWorks</span><span>FEA</span><span>Weldments</span><span>Computer vision</span><span>PID</span></div>
+        </div>
+        <div class="media rv">
+          <div class="ba" aria-label="FEA of the first and redesigned frames: drag to compare">
+            <img src="assets/img/awper-fea-before.jpg" alt="AWPER frame FEA, first design" loading="lazy">
+            <img class="ba__top" src="assets/img/awper-fea-after.jpg" alt="AWPER frame FEA, redesigned tube layout" loading="lazy">
+            <span class="ba__bar"><span class="ba__knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span></span>
+            <span class="ba__lab ba__lab--l">First frame</span>
+            <span class="ba__lab ba__lab--r">Redesigned</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare the two frames">
+          </div>
+          <div class="grid2">
+            <figure class="frame" style="margin:0"><img class="zoomable" src="assets/img/awper-cad.jpg" alt="AWPER CAD model: tube frame with large wheels" loading="lazy"><figcaption>CAD</figcaption></figure>
+            <figure class="frame frame--video" style="margin:0"><video src="assets/vid/awper-demo.mp4" poster="assets/vid/awper-demo.jpg" muted loop playsinline data-autoplay preload="none" aria-label="AWPER demo" style="object-fit:contain;background:#000"></video><figcaption>Demo</figcaption></figure>
+          </div>
+          <div class="grid2">
+            <figure class="frame" style="margin:0"><img class="zoomable" src="assets/img/awper-detect-chickweed.jpg" alt="AWPER detecting chickweed" loading="lazy"><figcaption>Detecting chickweed</figcaption></figure>
+            <figure class="frame" style="margin:0"><img class="zoomable" src="assets/img/awper-detect-rosette.jpg" alt="AWPER detecting a lawn rosette weed" loading="lazy"><figcaption>Detecting rosette weed</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 Peepul Agri -->
+    <article class="proj" id="peepul">
+      <div class="proj__top rv"><span class="proj__no">04</span><span class="proj__when">Sep 2024 – Feb 2025 · May 2026 – Jun 2026</span></div>
+      <h3 class="rv">Peepul Agri internship</h3>
+      <p class="proj__role rv">Intern / Hardware Engineer · Hyderabad</p>
+      <div class="proj__body">
+        <div class="proj__text rv">
+          <p>Hardware for an agricultural robot built to dibble, sow and weed. I sized the <strong>motors, motor
+            controllers and gearboxes for a 150 kg payload at 5 km/h</strong>, and derived the power needed across
+            different soil resistances to size actuators for speeds up to 1 m/s.</p>
+          <p>I designed a <strong>swerve-drive prototype in PTC Creo</strong> and engineered it in Aluminium 6061 at
+            6.5 kg. On that prototype I implemented an <strong>EKF fusing an IMU with RTK GPS</strong>, which cut the
+            position error from 0.5 m to 0.17 m and the heading error from 8.3° to 2.6°.</p>
+          <p>I also worked out the blade-tip kinematics and generated trajectories for an intra-row weeding
+            blade.</p>
+        </div>
+        <div class="rv">
+          <ul class="facts" style="margin-top:0">
+            <li><b>150 kg</b><span>payload the drive was sized for, at 5 km/h</span></li>
+            <li><b>6.5 kg</b><span>swerve prototype, Aluminium 6061</span></li>
+            <li><b>0.5 <em>→</em> 0.17 m</b><span>position error with the EKF</span></li>
+            <li><b>8.3° <em>→</em> 2.6°</b><span>heading error with the EKF</span></li>
+          </ul>
+          <div class="chips"><span>PTC Creo</span><span>Motor and gearbox sizing</span><span>EKF</span><span>RTK GPS</span><span>IMU</span></div>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -233,6 +218,7 @@
         <button role="tab" aria-selected="true" data-src="assets/3d/swerve.glb" data-poster="assets/3d/swerve.webp" data-orbit="35deg 68deg 1.55m" data-title="Swerve drive module" data-alt="Swerve drive module, 3D model">Swerve drive</button>
         <button role="tab" aria-selected="false" data-src="assets/3d/awper.glb" data-poster="assets/3d/awper.webp" data-orbit="40deg 70deg 1.6m" data-title="AWPER chassis and drivetrain" data-alt="AWPER robot, 3D model">AWPER</button>
         <button role="tab" aria-selected="false" data-src="assets/3d/r2-2026.glb" data-poster="assets/3d/r2-2026.webp" data-orbit="35deg 72deg 2.5m" data-title="Robocon Robot R2, 2026" data-alt="Robocon Robot R2 for 2026, 3D model">Robocon R2 2026</button>
+        <!-- MORE-TABS -->
       </div>
       <div class="viewer">
         <model-viewer src="assets/3d/swerve.glb" poster="assets/3d/swerve.webp" alt="Swerve drive module, 3D model"
@@ -250,7 +236,7 @@
 <section id="robocon" class="sec">
   <div class="wrap">
     <div class="sec__head rv">
-      <div><span class="tag">Team Robocon MJCET · Dec 2020 – now</span><h2>Six seasons<br>of Robocon.</h2></div>
+      <div><span class="tag">Design Lead · Dec 2020 – now</span><h2>Team Robocon<br>MJCET.</h2></div>
       <p>Design Lead and now mentor. I built holonomic drivetrains (mecanum, omni and swerve) for payloads up to
         25 kg, used FEA to take the chassis from <strong>26 kg to 18 kg</strong> while raising its factor of safety
         by 2.4, and used topology optimisation to cut one mechanism from <strong>7 kg to 4 kg</strong>. I led a team
@@ -296,18 +282,6 @@
         </ul>
         <div class="edu"><b>BE, Electrical and Electronics Engineering</b><span>Osmania University, Hyderabad · Oct 2020 – Jul 2024</span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="wrap">
-    <span class="tag">Get in touch</span>
-    <h2 class="rv">Building something<br>that has to hold up?<br><a href="mailto:syedasadullahh03@gmail.com">Let's talk.</a></h2>
-    <div class="contact__row rv">
-      <a class="btn btn--fill" href="mailto:syedasadullahh03@gmail.com">syedasadullahh03@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/syed-asadullah-hussaini" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="resume/">Resume (PDF)</a>
     </div>
     <div class="foot"><span>© 2026 Syed Asadullah Hussaini</span><span>Hyderabad, India</span></div>
   </div>

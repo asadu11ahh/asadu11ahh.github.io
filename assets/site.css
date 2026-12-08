@@ -249,3 +249,8 @@ section { scroll-margin-top: 70px; }
   .nav, .scrollcue, .hero__media, .viewer, video { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* Plain first screen: no media behind the name, just the grid and a soft glow. */
+.hero--plain { min-height: 92vh; min-height: 92svh; background: radial-gradient(ellipse at 15% 85%, rgba(255,107,44,.10), transparent 55%); }
+.nav { justify-content: space-between; }
+.foot { margin-top: clamp(60px, 10vh, 110px); padding-bottom: 40px; }
