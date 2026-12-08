@@ -145,7 +145,7 @@
             I designed the chassis for a <strong>300 N dynamic load</strong> (200 to 250 N static) with a deflection
             target under <strong>0.5 mm</strong>.</p>
           <p>I ran FEA on the frame in SolidWorks, used the stress plots to see where the tubes were working
-            hardest, and reworked the tube layout around that. Drag the slider to compare the two frames.</p>
+            hardest, and reworked the tube layout around that. Drag the slider to compare the frame before and after.</p>
           <ul class="facts">
             <li><b>300 N</b><span>dynamic design load on the chassis</span></li>
             <li><b>&lt; 0.5 mm</b><span>deflection target</span></li>
@@ -156,11 +156,11 @@
         </div>
         <div class="media rv">
           <div class="ba" aria-label="FEA of the first and redesigned frames: drag to compare">
-            <img src="assets/img/awper-fea-before.jpg" alt="AWPER frame FEA, first design" loading="lazy">
-            <img class="ba__top" src="assets/img/awper-fea-after.jpg" alt="AWPER frame FEA, redesigned tube layout" loading="lazy">
+            <img src="assets/img/awper-fea-before.jpg" alt="AWPER frame deflection FEA, before the redesign" loading="lazy">
+            <img class="ba__top" src="assets/img/awper-fea-after.jpg" alt="AWPER frame deflection FEA, after the redesign" loading="lazy">
             <span class="ba__bar"><span class="ba__knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span></span>
-            <span class="ba__lab ba__lab--l">First frame</span>
-            <span class="ba__lab ba__lab--r">Redesigned</span>
+            <span class="ba__lab ba__lab--l">Before</span>
+            <span class="ba__lab ba__lab--r">After</span>
             <input type="range" min="0" max="100" value="50" aria-label="Compare the two frames">
           </div>
           <div class="grid2">
@@ -215,21 +215,21 @@
     </div>
     <div class="rv">
       <div class="tabs" role="tablist" aria-label="Models">
-        <button role="tab" aria-selected="true" data-src="assets/3d/swerve.glb" data-poster="assets/3d/swerve.webp" data-orbit="35deg 68deg 1.55m" data-title="Swerve drive module" data-alt="Swerve drive module, 3D model">Swerve drive</button>
-        <button role="tab" aria-selected="false" data-src="assets/3d/awper.glb" data-poster="assets/3d/awper.webp" data-orbit="40deg 70deg 1.6m" data-title="AWPER chassis and drivetrain" data-alt="AWPER robot, 3D model">AWPER</button>
-        <button role="tab" aria-selected="false" data-src="assets/3d/r2-2026.glb" data-poster="assets/3d/r2-2026.webp" data-orbit="35deg 72deg 2.5m" data-title="Robocon Robot R2, 2026" data-alt="Robocon Robot R2 for 2026, 3D model">Robocon R2 2026</button>
-        <button role="tab" aria-selected="false" data-src="assets/3d/robocon-r1-2023.glb" data-poster="assets/3d/robocon-r1-2023.webp" data-orbit="35deg 70deg 1.7m" data-title="Robocon Robot R1, 2023" data-alt="Robocon Robot R1, 2023, 3D model">Robocon R1 2023</button>
+        <button role="tab" aria-selected="true" data-src="assets/3d/robocon-r1-2023.glb" data-poster="assets/3d/robocon-r1-2023.webp" data-orbit="35deg 70deg 1.7m" data-title="Robocon Robot R1, 2023" data-alt="Robocon Robot R1, 2023, 3D model">Robocon R1 2023</button>
         <button role="tab" aria-selected="false" data-src="assets/3d/robocon-r2-2023.glb" data-poster="assets/3d/robocon-r2-2023.webp" data-orbit="35deg 70deg 1.7m" data-title="Robocon Robot R2, 2023" data-alt="Robocon Robot R2, 2023, 3D model">Robocon R2 2023</button>
         <button role="tab" aria-selected="false" data-src="assets/3d/robocon-r1-2024.glb" data-poster="assets/3d/robocon-r1-2024.webp" data-orbit="35deg 70deg 1.7m" data-title="Robocon Robot R1, 2024" data-alt="Robocon Robot R1, 2024, 3D model">Robocon R1 2024</button>
         <button role="tab" aria-selected="false" data-src="assets/3d/robocon-r2-2024.glb" data-poster="assets/3d/robocon-r2-2024.webp" data-orbit="35deg 70deg 1.8m" data-title="Robocon Robot R2, 2024" data-alt="Robocon Robot R2, 2024, 3D model">Robocon R2 2024</button>
         <button role="tab" aria-selected="false" data-src="assets/3d/robocon-2025.glb" data-poster="assets/3d/robocon-2025.webp" data-orbit="35deg 70deg 2.5m" data-title="Robocon Robots R1 and R2, 2025" data-alt="Robocon Robots R1 and R2, 2025, 3D model">Robocon 2025</button>
+        <button role="tab" aria-selected="false" data-src="assets/3d/r2-2026.glb" data-poster="assets/3d/r2-2026.webp" data-orbit="35deg 72deg 2.5m" data-title="Robocon Robot R2, 2026" data-alt="Robocon Robot R2 for 2026, 3D model">Robocon R2 2026</button>
+        <button role="tab" aria-selected="false" data-src="assets/3d/swerve.glb" data-poster="assets/3d/swerve.webp" data-orbit="35deg 68deg 1.55m" data-title="Swerve drive module" data-alt="Swerve drive module, 3D model">Swerve drive</button>
+        <button role="tab" aria-selected="false" data-src="assets/3d/awper.glb" data-poster="assets/3d/awper.webp" data-orbit="40deg 70deg 1.6m" data-title="AWPER chassis and drivetrain" data-alt="AWPER robot, 3D model">AWPER</button>
       </div>
       <div class="viewer">
-        <model-viewer src="assets/3d/swerve.glb" poster="assets/3d/swerve.webp" alt="Swerve drive module, 3D model"
-          camera-controls touch-action="pan-y" camera-orbit="35deg 68deg 1.55m" auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+        <model-viewer src="assets/3d/robocon-r1-2023.glb" poster="assets/3d/robocon-r1-2023.webp" alt="Robocon Robot R1, 2023, 3D model"
+          camera-controls touch-action="pan-y" camera-orbit="35deg 70deg 1.7m" auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
           interaction-prompt="none" exposure="0.95" shadow-intensity="1" shadow-softness="0.8" tone-mapping="aces"
           environment-image="neutral" loading="lazy"></model-viewer>
-        <span class="viewer__title">Swerve drive module</span>
+        <span class="viewer__title">Robocon Robot R1, 2023</span>
         <span class="viewer__hint"><i></i>Drag to rotate</span>
       </div>
     </div>
